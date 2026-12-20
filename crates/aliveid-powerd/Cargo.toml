@@ -1,0 +1,11 @@
+[package]
+name = "aliveid-powerd"
+description = "AliveID OS automatic power switching (user service)"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+aliveid-core.workspace = true
+anyhow.workspace = true
+zbus.workspace = true

@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Name=AliveID Settings
+Name[ko]=AliveID 설정
+Comment=Power, battery, graphics and game compatibility for this laptop
+Comment[ko]=이 노트북의 전원, 배터리, 그래픽, 게임 호환성을 한곳에서
+Exec=/usr/lib/aliveid/settings/AliveID.Settings
+Icon=org.aliveid.Settings
+Terminal=false
+Categories=Settings;HardwareSettings;GTK;
+Keywords=power;battery;nvidia;game;proton;전원;배터리;게임;
+StartupNotify=true

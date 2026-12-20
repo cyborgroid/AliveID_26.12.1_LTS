@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE policyconfig PUBLIC "-//freedesktop//DTD PolicyKit Policy Configuration 1.0//EN"
+  "http://www.freedesktop.org/standards/PolicyKit/1/policyconfig.dtd">
+<policyconfig>
+  <vendor>AliveID OS</vendor>
+  <icon_name>org.aliveid.Settings</icon_name>
+
+  <!-- Battery charge limit: low risk, like the power mode switch. No password for the person at the laptop. -->
+  <action id="org.aliveid.charge-limit">
+    <description>Change the battery charge limit</description>
+    <description xml:lang="ko">배터리 충전 한도 바꾸기</description>
+    <message>Authentication is required to change the battery charge limit</message>
+    <message xml:lang="ko">배터리 충전 한도를 바꾸려면 인증이 필요해요</message>
+    <defaults>
+      <allow_any>auth_admin</allow_any>
+      <allow_inactive>auth_admin</allow_inactive>
+      <allow_active>yes</allow_active>
+    </defaults>
+    <annotate key="org.freedesktop.policykit.exec.path">/usr/libexec/aliveid/aliveid-charge-limit</annotate>
+  </action>
+
+  <!-- NVIDIA module install runs apt: always ask for the administrator password. -->
+  <action id="org.aliveid.nvidia-fix">
+    <description>Install NVIDIA kernel modules for the running kernel</description>
+    <description xml:lang="ko">현재 커널용 NVIDIA 모듈 설치하기</description>
+    <message>Authentication is required to install system packages</message>
+    <message xml:lang="ko">시스템 패키지를 설치하려면 관리자 암호가 필요해요</message>
+    <defaults>
+      <allow_any>auth_admin</allow_any>
+      <allow_inactive>auth_admin</allow_inactive>
+      <allow_active>auth_admin_keep</allow_active>
+    </defaults>
+    <annotate key="org.freedesktop.policykit.exec.path">/usr/libexec/aliveid/aliveid-nvidia-fix</annotate>
+  </action>
+</policyconfig>

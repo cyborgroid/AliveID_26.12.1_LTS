@@ -1,0 +1,13 @@
+[Unit]
+Description=AliveID OS automatic power switching (charger plug/unplug)
+Documentation=file:///usr/share/doc/aliveid-core/README.md
+PartOf=graphical-session.target
+After=graphical-session.target
+
+[Service]
+ExecStart=/usr/bin/aliveid-powerd
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=graphical-session.target

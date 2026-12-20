@@ -1,0 +1,8 @@
+[Plymouth Theme]
+Name=AliveID OS
+Description=AliveID OS boot screen: identity ring with a heartbeat, breathing while the system starts
+ModuleName=script
+
+[script]
+ImageDir=/usr/share/plymouth/themes/aliveid
+ScriptFile=/usr/share/plymouth/themes/aliveid/aliveid.script

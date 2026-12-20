@@ -1,0 +1,11 @@
+[Unit]
+Description=AliveID OS battery charge limit (restore saved setting, default on)
+ConditionPathExists=/usr/libexec/aliveid/aliveid-charge-limit
+
+[Service]
+Type=oneshot
+ExecStart=/usr/libexec/aliveid/aliveid-charge-limit apply
+RemainAfterExit=yes
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,16 @@
+[package]
+name = "aliveid-helpers"
+description = "AliveID OS root helpers run through pkexec. No dependencies on purpose."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "aliveid-charge-limit"
+path = "src/bin/charge_limit.rs"
+
+[[bin]]
+name = "aliveid-nvidia-fix"
+path = "src/bin/nvidia_fix.rs"
+
+[dependencies]

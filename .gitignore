@@ -1,0 +1,7 @@
+/target/
+/dist/
+/branding/build/
+apps/*/bin/
+apps/*/obj/
+# VS Code C/C++ IntelliSense cache (1 GB+, machine-specific)
+.vscode/browse.vc.db*

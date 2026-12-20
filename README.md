@@ -37,6 +37,7 @@ AliveID = **Alive Identity**. Ubuntu LTS 위에 우분투, 맥, 윈도우의 장
   - [ ] 통합 검색창
 - [ ] **5단계 생태계와 배포**
   - [x] 로고, 워드마크, 부팅 화면(Plymouth 테마)
+  - [x] GRUB 부팅 메뉴 테마: "AliveID OS" 항목, 한글 글꼴, 로고 배경
   - [ ] 휴대폰 연동, OSTree, ISO 공개
 
 개발 일지: [docs/02-dev-log-2026-12-20.md](docs/02-dev-log-2026-12-20.md)
@@ -49,7 +50,10 @@ AliveID = **Alive Identity**. Ubuntu LTS 위에 우분투, 맥, 윈도우의 장
 | **게임** | **점검** |
 | ![게임](docs/images/settings-games.png) | ![점검](docs/images/settings-doctor.png) |
 
-부팅 화면(레이아웃 미리보기):
+GRUB 부팅 메뉴와 부팅 화면(레이아웃 미리보기):
+
+![GRUB 메뉴](docs/images/grub-preview.png)
+
 
 ![부팅 화면](docs/images/boot-preview.png)
 
@@ -93,12 +97,12 @@ cargo run -p aliveid -- game-check elden ring
 dotnet run --project apps/AliveID.Settings  # 설정 앱 (target/debug/aliveid를 찾아서 씀)
 
 ./packaging/build-deb.sh                    # dist/에 .deb 두 개 생성
-sudo apt install ./dist/aliveid-core_0.1.0_amd64.deb ./dist/aliveid-branding_0.1.0_all.deb
+sudo apt install ./dist/aliveid-core_0.1.1_amd64.deb ./dist/aliveid-branding_0.1.1_all.deb
 systemctl --user start aliveid-powerd       # 이번 세션에서 바로 시작 (다음 로그인부터는 자동)
 ```
 
 `aliveid-core`를 설치하면 충전 한도가 **켜진 상태로** 시작해요(약 80%). 끄려면 `aliveid charge-limit off`를 실행하거나 설정 앱에서 끄면 돼요.
-`aliveid-branding`을 설치하면 부팅 화면이 AliveID로 바뀌어요. 그래서 initramfs를 다시 만들어요.
+`aliveid-branding`을 설치하면 GRUB 메뉴와 부팅 화면이 AliveID로 바뀌어요(initramfs와 grub.cfg를 다시 만들어요). GRUB 설정은 `/etc/default/grub.d/aliveid.cfg`에 따로 두고, `grub-install`이 읽는 `/etc/default/grub`은 건드리지 않아요. 그래서 EFI 부팅 경로(`EFI/ubuntu`)는 바뀌지 않아요. 패키지를 지우면 원래 Ubuntu 메뉴로 돌아가요.
 
 ## CLI
 
@@ -121,10 +125,10 @@ crates/aliveid-core     Rust 라이브러리 (hw, power, display, nvidia, games,
 crates/aliveid          Rust CLI
 crates/aliveid-powerd   Rust 사용자 서비스
 crates/aliveid-helpers  Rust root 도우미 (std만 사용)
-crates/xtask            빌드 작업 (cargo xtask branding: SVG → PNG)
+crates/xtask            빌드 작업 (cargo xtask branding: SVG → PNG, GRUB 글꼴)
 apps/AliveID.Settings   C# 설정 앱
 data/                   systemd 유닛, polkit 정책, .desktop
-branding/               로고 SVG, Plymouth 테마
+branding/               로고 SVG, Plymouth 테마, GRUB 테마
 packaging/build-deb.sh  .deb 빌드
 docs/                   점검 보고서, 개발 일지, ISO 안내
 ```

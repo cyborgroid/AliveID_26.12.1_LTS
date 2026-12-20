@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Build AliveID OS packages (no root needed):
 #   aliveid-core      Rust CLI + powerd + root helpers, C# settings app, systemd units, polkit policy
-#   aliveid-branding  logo icons and the Plymouth boot screen
+#   aliveid-branding  logo icons, the Plymouth boot screen and the GRUB menu theme
 #
 #   ./packaging/build-deb.sh          → dist/aliveid-core_<ver>_amd64.deb, dist/aliveid-branding_<ver>_all.deb
 #
@@ -88,6 +88,10 @@ done
 (cd branding/build/icons && find . -name '*.png' -exec install -Dm644 {} "$B/usr/share/icons/{}" \;)
 install -Dm644 branding/logo.svg "$B/usr/share/icons/hicolor/scalable/apps/org.aliveid.Settings.svg"
 install -Dm644 branding/build/wordmark.png "$B/usr/share/aliveid/wordmark.png"
+# GRUB: theme lives in /usr/share; postinst copies it to /boot, which GRUB can read even with a separate /boot
+G="$B/usr/share/grub/themes/aliveid"
+(cd branding/build/grub/aliveid && find . -type f -exec install -Dm644 {} "$G/{}" \;)
+install -Dm644 branding/grub/aliveid.cfg "$B/etc/default/grub.d/aliveid.cfg"
 
 mkdir -p "$B/DEBIAN"
 cat > "$B/DEBIAN/control" <<EOF
@@ -97,11 +101,13 @@ Section: misc
 Priority: optional
 Architecture: all
 Maintainer: AliveID OS <noreply@aliveid.invalid>
-Depends: plymouth, plymouth-label, initramfs-tools
+Depends: plymouth, plymouth-label, initramfs-tools, grub2-common
 Installed-Size: $(du -sk "$B" | cut -f1)
-Description: AliveID OS logo, icons and boot screen
+Description: AliveID OS logo, icons, boot menu and boot screen
+ GRUB menu theme (entries named "AliveID OS", Korean-capable font) and a
  Plymouth boot theme: identity ring with a heartbeat, breathing while the system starts.
 EOF
+echo /etc/default/grub.d/aliveid.cfg > "$B/DEBIAN/conffiles"
 cat > "$B/DEBIAN/postinst" <<'EOF'
 #!/bin/sh
 set -e
@@ -110,7 +116,11 @@ if [ "$1" = configure ]; then
         /usr/share/plymouth/themes/aliveid/aliveid.plymouth 150
     update-alternatives --set default.plymouth /usr/share/plymouth/themes/aliveid/aliveid.plymouth
     gtk-update-icon-cache -q /usr/share/icons/hicolor 2>/dev/null || true
+    rm -rf /boot/grub/themes/aliveid
+    mkdir -p /boot/grub/themes
+    cp -r /usr/share/grub/themes/aliveid /boot/grub/themes/aliveid
     update-initramfs -u
+    if command -v update-grub >/dev/null; then update-grub; fi
 fi
 EOF
 cat > "$B/DEBIAN/prerm" <<'EOF'
@@ -121,7 +131,15 @@ if [ "$1" = remove ]; then
     update-initramfs -u || true
 fi
 EOF
-chmod 755 "$B/DEBIAN/postinst" "$B/DEBIAN/prerm"
+cat > "$B/DEBIAN/postrm" <<'EOF'
+#!/bin/sh
+set -e
+if [ "$1" = remove ] || [ "$1" = purge ]; then
+    rm -rf /boot/grub/themes/aliveid
+    if command -v update-grub >/dev/null; then update-grub || true; fi
+fi
+EOF
+chmod 755 "$B/DEBIAN/postinst" "$B/DEBIAN/prerm" "$B/DEBIAN/postrm"
 dpkg-deb --root-owner-group -Zxz --build "$B" "$DIST/aliveid-branding_${VERSION}_all.deb"
 
 echo

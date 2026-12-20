@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Mock of the GRUB theme layout at 2560x1600, for docs only (GRUB draws the real one). -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2560 1600" width="2560" height="1600">
+  <image href="../build/grub/aliveid/background.png" x="0" y="0" width="2560" height="1600"/>
+  <g font-family="NanumSquare_ac, NanumSquare, sans-serif" font-size="32">
+    <rect x="768" y="704" width="1024" height="72" rx="14" fill="#1C2436"/>
+    <image href="../logo.svg" x="784" y="720" width="40" height="40"/>
+    <text x="848" y="752" fill="#F5F7FA">AliveID OS GNU/Linux</text>
+    <text x="848" y="834" fill="#8B93A7">AliveID OS GNU/Linux 고급 옵션</text>
+    <text x="848" y="916" fill="#8B93A7">UEFI 펌웨어 설정</text>
+  </g>
+  <g font-family="NanumSquare_ac, NanumSquare, sans-serif" font-size="24" text-anchor="middle">
+    <text x="1280" y="1418" fill="#8B93A7">강조한 항목을 28초 후 자동으로 실행합니다.</text>
+    <text x="1280" y="1498" fill="#4B5468">↑ ↓ 선택     Enter 시작     e 편집     c 명령줄</text>
+  </g>
+</svg>

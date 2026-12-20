@@ -10,7 +10,7 @@ checksum = "320119579fcad9c21884f5c4861d16174d0e06250625266f50fe6898340abefa"
 
 [[package]]
 name = "aliveid"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "aliveid-core",
  "anyhow",
@@ -21,7 +21,7 @@ dependencies = [
 
 [[package]]
 name = "aliveid-core"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "anyhow",
  "serde",
@@ -32,11 +32,11 @@ dependencies = [
 
 [[package]]
 name = "aliveid-helpers"
-version = "0.1.0"
+version = "0.1.1"
 
 [[package]]
 name = "aliveid-powerd"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "aliveid-core",
  "anyhow",
@@ -1826,7 +1826,7 @@ checksum = "ec7a2a501ed189703dba8b08142f057e887dfc4b2cc4db2d343ac6376ba3e0b9"
 
 [[package]]
 name = "xtask"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "anyhow",
  "resvg",

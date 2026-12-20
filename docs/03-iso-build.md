@@ -21,7 +21,7 @@ apt update
 # 이 기기의 기본 구성: HWE 커널 + 그 커널용 NVIDIA 모듈(오늘 겪은 불일치를 처음부터 막기)
 apt install -y linux-generic-hwe-24.04 nvidia-driver-595-open linux-modules-nvidia-595-open-generic-hwe-24.04
 # AliveID
-apt install -y ./aliveid-core_0.1.0_amd64.deb ./aliveid-branding_0.1.0_all.deb
+apt install -y ./aliveid-core_0.1.1_amd64.deb ./aliveid-branding_0.1.1_all.deb
 # 3단계 호환성 기본 탑재 (Steam은 multiverse)
 add-apt-repository -y multiverse && apt update
 apt install -y steam-installer wine64 virt-manager
@@ -36,6 +36,7 @@ apt clean
 
 1. 만들어진 ISO를 USB에 굽기: `sudo dd if=AliveID-OS-0.1.iso of=/dev/sdX bs=4M status=progress` (sdX는 `lsblk`로 꼭 확인하세요)
 2. 노트북을 USB로 라이브 부팅해서 확인할 것
+   - GRUB 메뉴에 "AliveID OS GNU/Linux"가 AliveID 테마로 나오는지
    - 부팅 화면이 AliveID 로고로 나오는지
    - `aliveid doctor`에서 문제가 0개인지
    - 어댑터를 뽑으면 60Hz와 조용함 모드로 바뀌는지
